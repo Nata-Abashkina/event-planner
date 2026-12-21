@@ -49,6 +49,7 @@ export function DatePicker({ value, onChange, onPick, min }: DatePickerProps) {
   }
 
   const minDate = min ?? todayISO();
+  const yearsStart = viewYear - Math.floor(YEARS_WINDOW / 2);
 
   const canGoPrev = (() => {
     if (mode === 'days') {
@@ -60,8 +61,8 @@ export function DatePicker({ value, onChange, onPick, min }: DatePickerProps) {
       return compareISO(lastDayOfYearISO(viewYear - 1), minDate) >= 0;
     }
     // Режим years: проверяем, есть ли доступные года в предыдущем окне.
-    // Сравниваем конец предыдущего года с minDate.
-    return compareISO(lastDayOfYearISO(viewYear - 1), minDate) >= 0;
+    // Последний год нового окна — yearsStart - 1.
+    return compareISO(lastDayOfYearISO(yearsStart - 1), minDate) >= 0;
   })();
 
   const goPrev = () => {
@@ -125,7 +126,6 @@ export function DatePicker({ value, onChange, onPick, min }: DatePickerProps) {
     else if (mode === 'months') setMode('years');
   };
 
-  const yearsStart = viewYear - Math.floor(YEARS_WINDOW / 2);
   const years = Array.from({ length: YEARS_WINDOW }, (_, i) => yearsStart + i);
 
   return (
